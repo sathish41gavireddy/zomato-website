@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ restaurant.name }} - Zemoto</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body.restaurant-page {
+      background-image: url('{{ bg }}');
+      background-size: cover;
+      background-position: center;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      min-height: 100vh;
+    }
+    .restaurant-img {
+      width: 300px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    ul.menu {
+      list-style: none;
+      padding: 0;
+    }
+    ul.menu li {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    ul.menu li span.price {
+      float: right;
+      font-weight: bold;
+    }
+    a.back-link {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #ffd700;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="restaurant-page">
+  <div class="overlay">
+    <h1>{{ restaurant.name }}</h1>
+    <img src="{{ restaurant.image }}" alt="{{ restaurant.name }}" class="restaurant-img">
+    <h2>Menu:</h2>
+    <ul class="menu">
+      {% for item in restaurant.menu %}
+        <li>{{ item.name }} <span class="price">{{ item.price }}</span></li>
+      {% endfor %}
+    </ul>
+    <a href="{{ url_for('home') }}" class="back-link">⬅ Back to Home</a>
+  </div>
+</body>
+</html>

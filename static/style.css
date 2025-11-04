@@ -1,0 +1,63 @@
+/* General styles */
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* Background image for home */
+body.home {
+  background-image: url('https://www.istockphoto.com/photo/modern-cafe-restaurant-interior-with-yellow-chair-against-window-with-city-view-gm1365312463-436214830?utm_source=unsplash&utm_medium=affiliate&utm_campaign=srp_photos_top&utm_content=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2Frestaurant-background&utm_term=restaurant+background%3A%3Alayout-below-fold-units-2%3Acontrol');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Transparent overlay */
+.overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+  min-height: 100vh;
+  padding-top: 50px;
+}
+
+/* Restaurant list grid */
+.restaurant-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Restaurant card styling */
+.restaurant-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px;
+  width: 220px;
+  transition: transform 0.3s;
+}
+
+.restaurant-card:hover {
+  transform: scale(1.05);
+}
+
+.restaurant-card img {
+  width: 200px;
+  height: 150px;
+  border-radius: 10px;
+}
+
+/* Restaurant page styles */
+.restaurant-img {
+  width: 400px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  font-size: 18px;
+}

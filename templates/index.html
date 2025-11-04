@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Zomoto - Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background-image: url('{{ bg }}');
+      background-size: cover;
+      background-position: center;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      min-height: 100vh;
+      padding: 50px;
+    }
+    .restaurant-card {
+      display: inline-block;
+      margin: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      width: 250px;
+      vertical-align: top;
+      text-align: center;
+    }
+    .restaurant-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .restaurant-card h3 {
+      margin: 10px 0 5px;
+    }
+    .restaurant-card p {
+      margin: 5px 0;
+    }
+    a {
+      text-decoration: none;
+      color: #ffd700;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>Welcome to Zomoto</h1>
+    {% for r in restaurants %}
+      <div class="restaurant-card">
+        <img src="{{ r.image }}" alt="{{ r.name }}">
+        <h3>{{ r.name }}</h3>
+        <a href="{{ url_for('restaurant', id=r.id) }}">View Menu</a>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
